@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUCK GIRL 幸運女孩｜內衣尺寸查詢</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            milkTea: '#A68B73',
+            milkTeaDark: '#8A6F58',
+            milkTeaLight: '#C5B19E',
+            creamBg: '#FAF7F4',
+            ivoryCard: '#FFFFFF',
+            khakiHeader: '#B8A592',
+            khakiSub: '#EAE3DC',
+            warmBorder: '#E5DDD4',
+            inkMain: '#4A3F35',
+            inkMuted: '#7E7166',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 隱藏原生數字輸入框上下箭頭，讓手機觸控更乾淨 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    /* 表格高亮動畫 */
+    .cell-highlight {
+      background-color: #A68B73 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px #6D5643;
+      transform: scale(1.02);
+      transition: all 0.2s ease;
+    }
+    .row-highlight td:first-child {
+      background-color: #D8C9BA;
+      color: #4A3F35;
+      font-weight: 700;
+    }
+    .col-highlight {
+      background-color: #F2EAE2;
+    }
+  </style>
+</head>
+<body class="bg-creamBg text-inkMain min-h-screen antialiased selection:bg-milkTea/20">
+  <!-- 頂部品牌飾條 -->
+  <div class="w-full h-3 bg-milkTea"></div>
+
+  <main class="max-w-md mx-auto px-4 pb-12 pt-5 space-y-5">
+    <!-- 品牌標題卡片 -->
+    <header class="bg-ivoryCard rounded-3xl border border-warmBorder shadow-sm p-5 text-center">
+      <p class="text-2xl font-bold text-milkTeaDark tracking-[0.28em]">幸運女孩</p>
+      <h1 class="text-sm font-medium text-inkMuted tracking-wider mt-1.5">內衣尺寸查詢</h1>
+      <p class="text-xs text-inkMuted mt-2">
+        第一步請先量測上胸圍與下胸圍（單位：cm），立即為您推薦合適尺寸
+      </p>
+    </header>
+
+    <!-- 第一步：輸入卡片 -->
+    <section aria-label="胸圍輸入區" class="bg-ivoryCard rounded-3xl border border-warmBorder shadow-sm p-5 space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-2 text-sm font-bold text-milkTeaDark">
+          <span class="w-6 h-6 rounded-full bg-milkTea text-white text-xs flex items-center justify-center">1</span>
+          輸入胸圍數值
+        </span>
+        <button
+          type="button"
+          id="resetBtn"
+          class="text-xs font-medium text-inkMuted hover:text-milkTeaDark px-3 py-1.5 rounded-xl bg-creamBg border border-warmBorder active:scale-95 transition"
+        >
+          重新測量
+        </button>
+      </div>
+
+      <!-- 上胸圍 -->
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between">
+          <label for="upperBust" class="text-base font-semibold text-inkMain">上胸圍（cm）</label>
+          <span class="text-xs text-inkMuted">乳頭水平圍繞一圈</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-target="upperBust"
+            data-delta="-0.5"
+            aria-label="減少上胸圍 0.5 公分"
+            class="step-btn w-12 h-14 rounded-2xl bg-khakiSub text-milkTeaDark text-2xl font-bold border border-warmBorder active:bg-milkTea active:text-white transition shrink-0"
+          >−</button>
+          <div class="relative flex-1">
+            <input
+              id="upperBust"
+              type="number"
+              inputmode="decimal"
+              step="0.5"
+              min="50"
+              max="140"
+              placeholder="例如 90"
+              class="w-full h-14 rounded-2xl bg-creamBg border-2 border-warmBorder focus:border-milkTea focus:bg-white focus:outline-none text-center text-2xl font-bold text-inkMain pr-10 transition"
+            />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-inkMuted pointer-events-none">cm</span>
+          </div>
+          <button
+            type="button"
+            data-target="upperBust"
+            data-delta="0.5"
+            aria-label="增加上胸圍 0.5 公分"
+            class="step-btn w-12 h-14 rounded-2xl bg-khakiSub text-milkTeaDark text-2xl font-bold border border-warmBorder active:bg-milkTea active:text-white transition shrink-0"
+          >+</button>
+        </div>
+      </div>
+
+      <!-- 下胸圍 -->
+      <div class="space-y-2">
+        <div class="flex items-baseline justify-between">
+          <label for="underBust" class="text-base font-semibold text-inkMain">下胸圍（cm）</label>
+          <span class="text-xs text-inkMuted">胸部下緣水平圍繞</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-target="underBust"
+            data-delta="-0.5"
+            aria-label="減少下胸圍 0.5 公分"
+            class="step-btn w-12 h-14 rounded-2xl bg-khakiSub text-milkTeaDark text-2xl font-bold border border-warmBorder active:bg-milkTea active:text-white transition shrink-0"
+          >−</button>
+          <div class="relative flex-1">
+            <input
+              id="underBust"
+              type="number"
+              inputmode="decimal"
+              step="0.5"
+              min="50"
+              max="130"
+              placeholder="例如 76"
+              class="w-full h-14 rounded-2xl bg-creamBg border-2 border-warmBorder focus:border-milkTea focus:bg-white focus:outline-none text-center text-2xl font-bold text-inkMain pr-10 transition"
+            />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-inkMuted pointer-events-none">cm</span>
+          </div>
+          <button
+            type="button"
+            data-target="underBust"
+            data-delta="0.5"
+            aria-label="增加下胸圍 0.5 公分"
+            class="step-btn w-12 h-14 rounded-2xl bg-khakiSub text-milkTeaDark text-2xl font-bold border border-warmBorder active:bg-milkTea active:text-white transition shrink-0"
+          >+</button>
+        </div>
+      </div>
+
+      <!-- 快速範例按鈕 -->
+      <div class="pt-1">
+        <p class="text-xs text-inkMuted mb-2">快速測試範例：</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-upper="81" data-under="70" class="preset-btn py-2.5 px-3 rounded-2xl bg-creamBg hover:bg-khakiSub border border-warmBorder text-xs font-medium text-inkMain transition active:scale-95">
+            上 81 / 下 70（32/70A）
+          </button>
+          <button type="button" data-upper="90" data-under="76" class="preset-btn py-2.5 px-3 rounded-2xl bg-creamBg hover:bg-khakiSub border border-warmBorder text-xs font-medium text-inkMain transition active:scale-95">
+            上 90 / 下 76（34/75C）
+          </button>
+          <button type="button" data-upper="95" data-under="80" class="preset-btn py-2.5 px-3 rounded-2xl bg-creamBg hover:bg-khakiSub border border-warmBorder text-xs font-medium text-inkMain transition active:scale-95">
+            上 95 / 下 80（36/80D）
+          </button>
+          <button type="button" data-upper="94" data-under="85" class="preset-btn py-2.5 px-3 rounded-2xl bg-creamBg hover:bg-khakiSub border border-warmBorder text-xs font-medium text-inkMain transition active:scale-95">
+            上 94 / 下 85（缺格測試）
+          </button>
+        </div>
+      </div>
+
+      <!-- 查詢按鈕 -->
+      <button
+        type="button"
+        id="calcBtn"
+        class="w-full h-14 rounded-2xl bg-milkTea hover:bg-milkTeaDark text-white text-lg font-bold tracking-wider shadow-sm active:scale-[0.99] transition"
+      >
+        立即查詢合適尺寸
+      </button>
+    </section>
+
+    <!-- 查詢結果卡片 -->
+    <section id="resultSection" aria-live="polite" class="bg-ivoryCard rounded-3xl border border-warmBorder shadow-sm p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-2 text-sm font-bold text-milkTeaDark">
+          <span class="w-6 h-6 rounded-full bg-khakiHeader text-white text-xs flex items-center justify-center">2</span>
+          測量結果與建議
+        </span>
+        <button
+          type="button"
+          id="copyBtn"
+          disabled
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-milkTea text-white disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 transition"
+        >
+          <span id="copyLabel">一鍵複製結果</span>
+        </button>
+      </div>
+
+      <div id="resultContent" class="rounded-2xl bg-creamBg border border-warmBorder p-4 text-center space-y-2">
+        <p class="text-sm text-inkMuted">請輸入上下胸圍數值，或點選上方快速範例查看結果。</p>
+      </div>
+
+      <!-- 複製狀態提示訊息 -->
+      <div id="toastMsg" class="hidden text-center text-xs font-medium text-milkTeaDark bg-khakiSub rounded-xl py-2 px-3"></div>
+    </section>
+
+    <!-- 完整尺寸對照表 -->
+    <section class="bg-ivoryCard rounded-3xl border border-warmBorder shadow-sm p-4 space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-bold text-milkTeaDark">完整尺寸對照表（cm）</h2>
+        <span class="text-[11px] text-inkMuted">查詢後自動高亮</span>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-inkMain/70">
+        <table id="sizeTable" class="w-full text-center border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-khakiSub text-inkMain">
+              <th class="border border-inkMain/60 p-2 font-semibold">單位：公分</th>
+              <th colspan="5" class="border border-inkMain/60 p-2 font-semibold">上胸圍 - 下胸圍 = 罩杯</th>
+            </tr>
+            <tr class="bg-khakiHeader text-white">
+              <th rowspan="2" class="border border-inkMain/60 p-2 align-middle">下胸圍</th>
+              <th data-col="A" class="border border-inkMain/60 px-1.5 py-1">7.5~10<br><span class="font-bold">A杯</span></th>
+              <th data-col="B" class="border border-inkMain/60 px-1.5 py-1">10~12.5<br><span class="font-bold">B杯</span></th>
+              <th data-col="C" class="border border-inkMain/60 px-1.5 py-1">12.5~15<br><span class="font-bold">C杯</span></th>
+              <th data-col="D" class="border border-inkMain/60 px-1.5 py-1">15~17.5<br><span class="font-bold">D杯</span></th>
+              <th data-col="E" class="border border-inkMain/60 px-1.5 py-1">17.5~20<br><span class="font-bold">E杯</span></th>
+            </tr>
+          </thead>
+          <tbody id="sizeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 底部測量說明 -->
+    <footer class="bg-ivoryCard rounded-3xl border border-warmBorder shadow-sm p-5 space-y-2.5 text-xs sm:text-sm text-inkMain leading-relaxed">
+      <h2 class="font-bold text-milkTeaDark text-sm">測量說明</h2>
+      <ul class="space-y-1.5 text-inkMuted list-disc pl-4">
+        <li><strong class="text-inkMain">測量上胸圍：</strong>身體前傾並保持布尺水平，圍繞乳頭與後背一圈。</li>
+        <li><strong class="text-inkMain">測量下胸圍：</strong>保持布尺水平，圍繞胸部下圍一圈。</li>
+        <li><strong class="text-inkMain">罩杯尺寸：</strong>為上胸圍-下胸圍尺寸。</li>
+      </ul>
+    </footer>
+  </main>
+
+  <script>
+    // 依據圖片建立底圍區間與可用罩杯矩陣
+    const BAND_ROWS = [
+      { id: '68-72', label: '68~72', min: 68, max: 72, band: '32/70', cups: { A: '32/70A', B: '32/70B' } },
+      { id: '73-77', label: '73~77', min: 73, max: 77, band: '34/75', cups: { A: '34/75A', B: '34/75B', C: '34/75C', D: '34/75D', E: '34/75E' } },
+      { id: '78-82', label: '78~82', min: 78, max: 82, band: '36/80', cups: { A: '36/80A', B: '36/80B', C: '36/80C', D: '36/80D', E: '36/80E' } },
+      { id: '83-87', label: '83~87', min: 83, max: 87, band: '38/85', cups: { B: '38/85B', C: '38/85C', D: '38/85D', E: '38/85E' } },
+      { id: '88-92', label: '88~92', min: 88, max: 92, band: '40/90', cups: { B: '40/90B', C: '40/90C', D: '40/90D', E: '40/90E' } },
+      { id: '93-97', label: '93~97', min: 93, max: 97, band: '42/95', cups: { C: '42/95C', D: '42/95D', E: '42/95E' } },
+      { id: '97-102', label: '97~102', min: 97, max: 102, band: '44/100', cups: { E: '44/100E' } },
+    ];
+
+    const CUP_ORDER = ['A', 'B', 'C', 'D', 'E'];
+    let lastSummaryText = '';
+
+    // 渲染尺寸表主體
+    function renderTable() {
+      const tbody = document.getElementById('sizeTableBody');
+      tbody.innerHTML = '';
+
+      BAND_ROWS.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.dataset.rowId = row.id;
+        tr.className = idx % 2 === 1 ? 'bg-khakiSub/60' : 'bg-white';
+
+        const tdLabel = document.createElement('td');
+        tdLabel.className = 'border border-inkMain/60 p-2 font-semibold whitespace-nowrap';
+        tdLabel.textContent = row.label;
+        tr.appendChild(tdLabel);
+
+        CUP_ORDER.forEach((cup) => {
+          const td = document.createElement('td');
+          td.dataset.col = cup;
+          td.className = 'border border-inkMain/60 px-1 py-2 whitespace-nowrap';
+          td.textContent = row.cups[cup] || '';
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 依下胸圍決定底圍列（97cm 重疊區間優先依貼合上下限判斷）
+    function resolveBandRow(underBust) {
+      if (underBust < 68 || underBust > 102) return null;
+      if (underBust === 97) {
+        // 97 同時位於 93~97 與 97~102，若 97~102 無對應罩杯則回退至 93~97
+        return BAND_ROWS[6];
+      }
+      return BAND_ROWS.find((r) => underBust >= r.min && underBust <= r.max) || null;
+    }
+
+    // 依差值決定罩杯與邊界提示
+    function resolveCup(diff) {
+      if (diff < 7.5 || diff > 20) return null;
+      let cup = 'A';
+      let boundaryNote = '';
+
+      if (diff >= 7.5 && diff < 10) {
+        cup = 'A';
+      } else if (diff >= 10 && diff < 12.5) {
+        cup = 'B';
+        if (diff === 10) boundaryNote = '差值恰為 10cm（A/B 邊界，偏好包覆可參考 A 杯）';
+      } else if (diff >= 12.5 && diff < 15) {
+        cup = 'C';
+        if (diff === 12.5) boundaryNote = '差值恰為 12.5cm（B/C 邊界，偏好包覆可參考 B 杯）';
+      } else if (diff >= 15 && diff < 17.5) {
+        cup = 'D';
+        if (diff === 15) boundaryNote = '差值恰為 15cm（C/D 邊界，偏好包覆可參考 C 杯）';
+      } else {
+        cup = 'E';
+        if (diff === 17.5) boundaryNote = '差值恰為 17.5cm（D/E 邊界，偏好包覆可參考 D 杯）';
+      }
+
+      return { cup, boundaryNote };
+    }
+
+    // 尋找最接近的可用尺寸建議（缺格時）
+    function findNearestSuggestions(rowIndex, cupIndex) {
+      const suggestions = [];
+      const currentRow = BAND_ROWS[rowIndex];
+
+      // 1. 同底圍相鄰罩杯
+      for (let offset = 1; offset <= 4; offset++) {
+        const left = CUP_ORDER[cupIndex - offset];
+        const right = CUP_ORDER[cupIndex + offset];
+        if (left && currentRow.cups[left]) suggestions.push(currentRow.cups[left]);
+        if (right && currentRow.cups[right]) suggestions.push(currentRow.cups[right]);
+        if (suggestions.length >= 2) break;
+      }
+
+      // 2. 相鄰底圍同罩杯或最接近罩杯
+      for (let d = 1; d < BAND_ROWS.length && suggestions.length < 3; d++) {
+        for (const sign of [-1, 1]) {
+          const neighbor = BAND_ROWS[rowIndex + sign * d];
+          if (!neighbor) continue;
+          const exactCup = neighbor.cups[CUP_ORDER[cupIndex]];
+          if (exactCup && !suggestions.includes(exactCup)) {
+            suggestions.push(exactCup);
+          }
+        }
+      }
+
+      return suggestions.slice(0, 3);
+    }
+
+    // 清除表格高亮
+    function clearHighlights() {
+      document.querySelectorAll('#sizeTable .cell-highlight').forEach((el) => el.classList.remove('cell-highlight'));
+      document.querySelectorAll('#sizeTable .row-highlight').forEach((el) => el.classList.remove('row-highlight'));
+      document.querySelectorAll('#sizeTable .col-highlight').forEach((el) => el.classList.remove('col-highlight'));
+    }
+
+    // 高亮對應列與欄/儲存格
+    function highlightTable(rowId, cup, exactMatch) {
+      clearHighlights();
+      const tr = document.querySelector(`#sizeTableBody tr[data-row-id="${rowId}"]`);
+      if (tr) tr.classList.add('row-highlight');
+
+      document.querySelectorAll(`#sizeTable [data-col="${cup}"]`).forEach((el) => {
+        el.classList.add('col-highlight');
+      });
+
+      if (exactMatch && tr) {
+        const td = tr.querySelector(`td[data-col="${cup}"]`);
+        if (td) td.classList.add('cell-highlight');
+      }
+    }
+
+    // 顯示 Toast 訊息
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // 執行尺寸計算
+    function calculateSize() {
+      const upperVal = parseFloat(document.getElementById('upperBust').value);
+      const underVal = parseFloat(document.getElementById('underBust').value);
+      const resultBox = document.getElementById('resultContent');
+      const copyBtn = document.getElementById('copyBtn');
+
+      clearHighlights();
+      lastSummaryText = '';
+      copyBtn.disabled = true;
+
+      if (Number.isNaN(upperVal) || Number.isNaN(underVal)) {
+        resultBox.innerHTML = `<p class="text-sm text-milkTeaDark font-medium">請同時填寫上胸圍與下胸圍數值。</p>`;
+        return;
+      }
+
+      if (upperVal <= underVal) {
+        resultBox.innerHTML = `
+          <p class="text-sm font-semibold text-milkTeaDark">上胸圍需大於下胸圍</p>
+          <p class="text-xs text-inkMuted mt-1">請確認布尺是否保持水平，或重新測量後再試一次。</p>
+        `;
+        return;
+      }
+
+      const diff = Number((upperVal - underVal).toFixed(1));
+      let row = resolveBandRow(underVal);
+      const cupInfo = resolveCup(diff);
+
+      if (!row || !cupInfo) {
+        resultBox.innerHTML = `
+          <p class="text-base font-bold text-milkTeaDark">超出本款尺寸表範圍</p>
+          <p class="text-xs text-inkMuted leading-relaxed mt-1">
+            目前上下胸圍差值為 <strong>${diff} cm</strong>（下胸圍 ${underVal} cm）。本尺寸表適用下胸圍 68~102 cm、差值 7.5~20 cm，建議聯繫客服或至門市由專人協助試穿。
+          </p>
+        `;
+        return;
+      }
+
+      // 若 97cm 在 97~102 沒有對應罩杯，嘗試改用 93~97
+      if (underVal === 97 && !row.cups[cupInfo.cup]) {
+        row = BAND_ROWS[5];
+      }
+
+      const exactSize = row.cups[cupInfo.cup];
+      const rowIndex = BAND_ROWS.findIndex((r) => r.id === row.id);
+      const cupIndex = CUP_ORDER.indexOf(cupInfo.cup);
+
+      if (exactSize) {
+        highlightTable(row.id, cupInfo.cup, true);
+        lastSummaryText = `LUCK GIRL 幸運女孩尺寸查詢｜上胸圍 ${upperVal}cm、下胸圍 ${underVal}cm（差值 ${diff}cm）→ 推薦尺寸：${exactSize}`;
+        copyBtn.disabled = false;
+
+        resultBox.innerHTML = `
+          <div class="text-xs text-inkMuted">上下胸圍差值：<strong>${diff} cm</strong>（${cupInfo.cup}杯區間）</div>
+          <div class="text-3xl font-bold text-milkTeaDark tracking-wide py-1">${exactSize}</div>
+          <div class="text-xs text-inkMain">對應下胸圍區間：${row.label} cm（底圍 ${row.band}）</div>
+          ${cupInfo.boundaryNote ? `<p class="text-xs text-milkTeaDark bg-khakiSub rounded-xl px-3 py-2 mt-2">${cupInfo.boundaryNote}</p>` : ''}
+        `;
+      } else {
+        highlightTable(row.id, cupInfo.cup, false);
+        const suggestions = findNearestSuggestions(rowIndex, cupIndex);
+        const suggestionText = suggestions.length ? suggestions.join('、') : '請洽客服協助';
+        lastSummaryText = `LUCK GIRL 幸運女孩尺寸查詢｜上胸圍 ${upperVal}cm、下胸圍 ${underVal}cm（差值 ${diff}cm），此款無 ${row.band}${cupInfo.cup}，建議參考：${suggestionText}`;
+        copyBtn.disabled = false;
+
+        resultBox.innerHTML = `
+          <p class="text-sm font-bold text-milkTeaDark">此款尺寸表無該組合（${row.band}${cupInfo.cup}）</p>
+          <p class="text-xs text-inkMuted mt-1">上下胸圍差值為 <strong>${diff} cm</strong>，下胸圍 ${underVal} cm（${row.label} cm）。</p>
+          <div class="mt-2.5 p-3 rounded-2xl bg-khakiSub text-xs text-inkMain">
+            最接近的建議尺寸：<strong class="text-milkTeaDark text-sm">${suggestionText}</strong>
+          </div>
+          ${cupInfo.boundaryNote ? `<p class="text-xs text-inkMuted mt-2">${cupInfo.boundaryNote}</p>` : ''}
+        `;
+      }
+    }
+
+    // 複製結果（相容 iFrame 環境）
+    function copyResult() {
+      if (!lastSummaryText) return;
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = lastSummaryText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        document.getElementById('copyLabel').textContent = '已複製！';
+        showToast('已複製查詢結果，可直接貼上給客服或留存');
+        setTimeout(() => {
+          document.getElementById('copyLabel').textContent = '一鍵複製結果';
+        }, 1800);
+      } catch (err) {
+        showToast('複製失敗，請手動選取結果文字');
+      }
+    }
+
+    // 重設表單
+    function resetForm() {
+      document.getElementById('upperBust').value = '';
+      document.getElementById('underBust').value = '';
+      clearHighlights();
+      lastSummaryText = '';
+      document.getElementById('copyBtn').disabled = true;
+      document.getElementById('resultContent').innerHTML = `
+        <p class="text-sm text-inkMuted">請輸入上下胸圍數值，或點選上方快速範例查看結果。</p>
+      `;
+      showToast('已重設測量數值');
+    }
+
+    // 事件綁定
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTable();
+
+      document.getElementById('calcBtn').addEventListener('click', calculateSize);
+      document.getElementById('copyBtn').addEventListener('click', copyResult);
+      document.getElementById('resetBtn').addEventListener('click', resetForm);
+
+      // +/- 微調按鈕
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          const delta = parseFloat(btn.dataset.delta);
+          const input = document.getElementById(targetId);
+          const current = parseFloat(input.value);
+          const base = Number.isNaN(current) ? (targetId === 'upperBust' ? 88 : 75) : current;
+          const next = Math.max(50, Math.min(140, Number((base + delta).toFixed(1))));
+          input.value = next;
+          calculateSize();
+        });
+      });
+
+      // 快速範例按鈕
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('upperBust').value = btn.dataset.upper;
+          document.getElementById('underBust').value = btn.dataset.under;
+          calculateSize();
+        });
+      });
+
+      // 輸入框即時計算
+      ['upperBust', 'underBust'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          const u = document.getElementById('upperBust').value;
+          const d = document.getElementById('underBust').value;
+          if (u !== '' && d !== '') calculateSize();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
